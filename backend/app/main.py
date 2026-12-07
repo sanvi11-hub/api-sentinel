@@ -23,9 +23,15 @@ Base.metadata.create_all(bind=engine)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    start_scheduler()
+    enable_scheduler = os.getenv("ENABLE_SCHEDULER", "true").lower() == "true"
+
+    if enable_scheduler:
+        start_scheduler()
+
     yield
-    stop_scheduler()
+
+    if enable_scheduler:
+        stop_scheduler()
 
 
 app = FastAPI(
