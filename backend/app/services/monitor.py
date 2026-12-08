@@ -124,10 +124,10 @@ async def perform_http_check(endpoint: Endpoint) -> dict:
 
         error_message = str(exc)
 
-    except Exception:
-
-        error_message = "Unexpected monitoring error"
-
+    except Exception as e:
+        print(f"MONITORING ERROR: {type(e).__name__}: {e}")
+        error_message = f"{type(e).__name__}: {e}"
+    
     response_time = (
         time.perf_counter() - start_time
     ) * 1000
