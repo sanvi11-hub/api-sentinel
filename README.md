@@ -1,115 +1,81 @@
 # API Sentinel
-### API Monitoring & Incident Management Platform
+### API Monitoring, Health Tracking & Incident Management Platform
 
-API Sentinel is a full-stack API monitoring and incident management platform designed to monitor endpoint availability, track response behaviour, detect failures, and manage service incidents through a centralized dashboard.
+API Sentinel is a full-stack API monitoring platform designed to track endpoint availability, measure response times, identify failures, maintain monitoring history, and manage incidents through a centralized dashboard.
 
-It provides endpoint management, automated health-check scheduling in local deployments, incident tracking, and analytics to help developers understand and monitor API reliability.
+It provides a practical way to monitor public APIs and understand their reliability through manual health checks and analytics.
 
----
+## Features
 
-## Key Features
-
-- **Endpoint Management:** Register, update, enable, disable, and manage API endpoints.
-- **Health Monitoring:** Perform manual API health checks and track HTTP response statuses.
-- **Automated Monitoring:** Schedule periodic endpoint checks in supported deployments.
-- **Incident Management:** Automatically create incidents when monitored endpoints fail.
-- **Incident Resolution:** Track failures and automatically resolve incidents when services recover.
-- **Analytics Dashboard:** Visualize monitoring activity, endpoint health, and performance trends.
-- **Monitoring History:** Review previous health checks and endpoint activity.
-- **Authentication:** Secure user registration and login using JWT-based authentication.
-- **REST API:** Backend API with interactive Swagger documentation.
-
----
+- **User Authentication:** Secure registration and login using JWT authentication.
+- **Endpoint Management:** Add, edit, delete, activate, and deactivate API endpoints.
+- **API Health Monitoring:** Perform HTTP checks against registered endpoints.
+- **Response Time Tracking:** Measure and record API response times.
+- **Failure Detection:** Identify unsuccessful requests and HTTP errors.
+- **Monitoring History:** Maintain records of successful and failed checks.
+- **Incident Management:** Generate and track incidents when monitoring failures occur.
+- **Analytics Dashboard:** Visualize endpoint statistics, uptime, check counts, and response times.
+- **Search and Filtering:** Review monitoring records efficiently.
 
 ## Technology Stack
 
-| Layer | Technologies |
+| Component | Technologies |
 |---|---|
 | Frontend | React, TypeScript, Vite |
 | Styling | Tailwind CSS |
 | Charts | Recharts |
-| Icons | Lucide React |
-| HTTP Client | Axios |
 | Backend | Python, FastAPI |
-| Database ORM | SQLAlchemy |
-| Database | SQLite / PostgreSQL |
+| Database | PostgreSQL, SQLAlchemy |
 | Authentication | JWT |
-| Password Security | pwdlib |
-| HTTP Monitoring | HTTPX |
-| Task Scheduling | APScheduler |
+| API Requests | HTTPX |
+| Background Scheduling | APScheduler |
 | Deployment | Vercel |
 | Database Hosting | Neon PostgreSQL |
-
----
 
 ## System Architecture
 
 ```text
-                  API SENTINEL
-                       |
-          +------------+------------+
-          |                         |
-      FRONTEND                   BACKEND
-          |                         |
-   React + TypeScript             FastAPI
-          |                         |
-     Dashboard UI              REST API Routes
-          |                         |
-          |              +----------+----------+
-          |              |          |          |
-          |           Auth      Monitoring  Incidents
-          |              |          |          |
-          |              +----------+----------+
-          |                         |
-          |                    SQLAlchemy
-          |                         |
-          |                 PostgreSQL / SQLite
-          |                         |
-          +-------------------------+
+                 API SENTINEL
+                      |
+          +-----------+-----------+
+          |                       |
+       Frontend                 Backend
+          |                       |
+    React + TypeScript          FastAPI
+          |                       |
+    Dashboard UI          Authentication
+                          Endpoint Management
+                          Monitoring Engine
+                          Incident Management
+                          Analytics APIs
+                                  |
+                             PostgreSQL
+                              (Neon)
 ```
 
----
+## Core Workflow
 
-## Project Structure
+1. A user registers and logs into the platform.
+2. The user registers public API endpoints.
+3. API Sentinel sends HTTP GET requests to the endpoints.
+4. The monitoring engine records HTTP status codes, response times, and errors.
+5. Failed checks are processed by the incident management system.
+6. Monitoring records are available through the History section.
+7. Analytics provide an overview of endpoint performance and reliability.
 
-```text
-api-sentinel/
-│
-├── backend/
-│   ├── app/
-│   │   ├── routes/
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── utils/
-│   │   ├── database.py
-│   │   └── main.py
-│   │
-│   ├── index.py
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── lib/
-│   ├── package.json
-│   └── vite.config.ts
-│
-├── docs/
-├── screenshots/
-├── .gitignore
-└── README.md
-```
+## Live Deployment
 
----
+- **Frontend:** https://api-sentinel-iota.vercel.app/
+- **Backend API:** https://api-sentinel-backend-lemon.vercel.app/
+- **API Documentation:** https://api-sentinel-backend-lemon.vercel.app/docs
 
-## Getting Started
+## Local Installation
 
 ### Prerequisites
 
 - Python 3.11+
 - Node.js and npm
+- PostgreSQL or SQLite for local development
 - Git
 
 ### 1. Clone the Repository
@@ -119,17 +85,14 @@ git clone https://github.com/sanvi11-hub/api-sentinel.git
 cd api-sentinel
 ```
 
-### 2. Set Up the Backend
+### 2. Backend Setup
 
 ```bash
 cd backend
-
 python -m venv venv
 ```
 
-Activate the virtual environment.
-
-**Windows:**
+Activate the environment on Windows:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -141,12 +104,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Configure the environment variables:
-
-```powershell
-$env:JWT_SECRET_KEY="your-secure-secret"
-$env:ENABLE_SCHEDULER="true"
-```
+Configure the required environment variables for database connectivity and JWT authentication.
 
 Start the backend:
 
@@ -154,106 +112,57 @@ Start the backend:
 uvicorn app.main:app --reload
 ```
 
-Backend runs locally at:
+Backend: `http://127.0.0.1:8000`
 
-`http://127.0.0.1:8000`
+API documentation: `http://127.0.0.1:8000/docs`
 
-### 3. Set Up the Frontend
+### 3. Frontend Setup
 
 Open another terminal:
 
 ```bash
 cd frontend
-
 npm install
 ```
 
-Start the development server:
+Create a frontend environment file:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000
+```
+
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-Frontend runs locally at:
+Frontend: `http://localhost:5173`
 
-`http://localhost:5173`
+## Security
 
----
+- JWT-based authentication.
+- User-specific endpoint access.
+- Environment-based configuration for secrets.
+- Public destination validation to restrict requests to private network addresses.
+- HTTP request timeouts.
 
-## Environment Variables
+Never commit database credentials, JWT secrets, or environment files to GitHub.
 
-| Variable | Description |
-|---|---|
-| `DATABASE_URL` | Database connection string. Defaults to local SQLite when unset. |
-| `JWT_SECRET_KEY` | Secret key used for JWT authentication. |
-| `ENABLE_SCHEDULER` | Controls whether the background monitoring scheduler starts. |
+## Production Notes
 
-For local development, SQLite is used by default.
+The production deployment supports authenticated endpoint management, manual API checks, monitoring history, incident processing, and analytics.
 
-For production deployment, PostgreSQL can be configured using `DATABASE_URL`.
+Automatic recurring monitoring is currently disabled in the serverless deployment because a continuously running background scheduler requires a separate execution environment.
 
-**Security:** Never commit database credentials, JWT secrets, or `.env` files to GitHub.
-
----
-
-## API Documentation
-
-FastAPI provides interactive API documentation through Swagger UI.
-
-When running locally:
-
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- ReDoc: `http://127.0.0.1:8000/redoc`
-- Health Check: `http://127.0.0.1:8000/health`
-
-The API includes functionality for:
-
-- Authentication
-- Endpoint Management
-- API Monitoring
-- Incident Management
-- Analytics
-
----
-
-## Deployment
-
-The application uses separate deployments for its frontend and backend.
-
-| Component | Deployment |
-|---|---|
-| Frontend | Vercel |
-| Backend | Vercel |
-| PostgreSQL Database | Neon |
-
-The backend uses a serverless deployment configuration.
-
-**Note:** Continuous background scheduling requires a persistent process. The scheduler is disabled in the Vercel deployment; manual monitoring remains available. A separate scheduling mechanism is needed for recurring production checks.
-
----
-
-## Future Improvements
-
-- Real-time monitoring updates.
-- Advanced response-time analytics.
-- Notification and alert integrations.
-- Configurable monitoring intervals.
-- Historical uptime reporting.
-- Improved incident investigation tools.
-- Production-ready scheduled monitoring.
-
----
-
-## Author
+## Developer
 
 **Sanvi Pandey**
 
-Computer Science & Engineering (Data Science)
+CSE (Data Science) | VIT Pune
 
-GitHub: [@sanvi11-hub](https://github.com/sanvi11-hub)
+GitHub: https://github.com/sanvi11-hub
 
 ---
 
-## License
-
-This project is developed as a software engineering project. Licensing details can be added when a license is selected.
+Developed as a practical exploration of API reliability monitoring, backend engineering, and full-stack development.
