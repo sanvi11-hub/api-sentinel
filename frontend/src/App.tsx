@@ -16,6 +16,8 @@ import Dashboard from './pages/Dashboard'
 import Endpoints from './pages/Endpoints'
 import Incidents from './pages/Incidents'
 import Analytics from './pages/Analytics'
+import Monitoring from './pages/Monitoring'
+import History from './pages/History'
 
 interface User {
   id: number
@@ -173,7 +175,18 @@ function App() {
 
 {activePage === 'Analytics' && <Analytics />}
 
-{!['Overview', 'Endpoints', 'Incidents', 'Analytics'].includes(activePage) && (
+{activePage === 'Monitoring' && <Monitoring />}
+
+{activePage === 'History' && <History />}
+
+{![
+  'Overview',
+  'Endpoints',
+  'Monitoring',
+  'Analytics',
+  'Incidents',
+  'History',
+].includes(activePage) && (
   <div className="rounded-2xl border border-slate-800 bg-[#111c30] p-10">
     <h1 className="text-2xl font-bold">{activePage}</h1>
     <p className="mt-3 text-slate-400">
